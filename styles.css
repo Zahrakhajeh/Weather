@@ -1,0 +1,75 @@
+    *{margin:0;padding:0;box-sizing:border-box}
+    body{
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg,#74b9ff,#0984e3,#6c5ce7);
+      min-height:100vh;color:#fff;transition:all 1s ease;overflow-x:hidden
+    }
+    .container{max-width:1200px;margin:0 auto;padding:2rem}
+    .header{text-align:center;margin-bottom:3rem}
+    .header h1{font-size:3rem;font-weight:bold;margin-bottom:1rem}
+    .datetime{font-size:1.2rem;opacity:.8;margin-bottom:.5rem}
+    .time{font-size:1rem;opacity:.7}
+
+    .search-container{max-width:400px;margin:0 auto 3rem;position:relative}
+    .search-input{
+      width:100%;padding:1rem 3rem 1rem 1rem;border:none;border-radius:9px;
+      background:rgba(255,255,255,.2);backdrop-filter:blur(10px);
+      border:1px solid rgba(255,255,255,.3);color:#fff;font-size:1rem;outline:none;transition:.3s
+    }
+    .search-input::placeholder{color:rgba(255,255,255,.75)}
+    .search-input:focus{background:rgba(255,255,255,.3);box-shadow:0 0 0 2px rgba(255,255,255,.5)}
+
+    /* New: minimal icon-only button with inline SVG */
+    .search-btn{
+      position:absolute;right:10px;top:50%;transform:translateY(-50%);
+      width:38px;height:38px;border-radius:9px;border:1px solid rgba(255,255,255,.35);
+      background:rgba(255,255,255,.12);display:grid;place-items:center;cursor:pointer;
+      transition:box-shadow .2s, background .2s
+    }
+    .search-btn:hover{background:rgba(255,255,255,.18)}
+    .search-btn:focus{outline:none;box-shadow:0 0 0 3px rgba(255,255,255,.35)}
+    .search-btn svg{width:18px;height:18px;stroke:#fff;stroke-width:2;fill:none;pointer-events:none}
+
+    .loading{text-align:center;padding:4rem 0}
+    .spinner{width:50px;height:50px;border:4px solid rgba(255,255,255,.3);border-top:4px solid #fff;border-radius:50%;margin:0 auto 1rem;animation:spin 1s linear infinite}
+    @keyframes spin{to{transform:rotate(360deg)}}
+    .hidden{display:none}
+
+    .weather-card{
+      background:rgba(255,255,255,.1);backdrop-filter:blur(20px);
+      border-radius:9px;padding:3rem;margin-bottom:2rem;border:1px solid rgba(255,255,255,.2);
+      box-shadow:0 20px 40px rgba(0,0,0,.1);animation:fadeIn .8s ease
+    }
+    @keyframes fadeIn{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+    .location-header{display:flex;align-items:center;gap:.5rem;margin-bottom:2rem}
+    .location-text{font-size:1.5rem;font-weight:600}
+    .weather-main{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center;margin-bottom:2rem}
+    .weather-primary{display:flex;align-items:center;justify-content: center;gap:3rem}
+
+    .weather-icon{font-size:6rem; line-height:1; display:inline-block; animation:float 3s ease-in-out infinite;}
+    @keyframes float{50%{transform:translateY(-10px)}}
+
+    .temperature{font-size:6rem;font-weight:bold;line-height:1}
+    .condition{font-size:3rem;opacity:.8;margin-top:.5rem}
+    .feels-like{font-size:2rem;opacity:.7;margin-top:.5rem}
+    .weather-details{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+    .detail-card{background:rgba(255,255,255,.1);border-radius:9px;padding:1.5rem;text-align:center;backdrop-filter:blur(10px)}
+    .detail-icon{font-size:1.5rem;opacity:.7;margin-bottom:.5rem}
+    .detail-label{font-size:.9rem;opacity:.7;margin-bottom:.3rem}
+    .detail-value{font-size:1.3rem;font-weight:600}
+    .sun-times{display:flex;justify-content:center;gap:3rem;margin-top:2rem;padding-top:2rem;border-top:1px solid rgba(255,255,255,.2)}
+    .sun-time{display:flex;align-items:center;gap:.5rem}
+
+    /* dynamic backgrounds */
+    .sunny{background:linear-gradient(135deg,#74b9ff,#0984e3,#fdcb6e)}
+    .cloudy{background:linear-gradient(135deg,#636e72,#2d3436,#636e72)}
+    .rainy{background:linear-gradient(135deg,#636e72,#2d3436,#74b9ff)}
+    .partly-cloudy{background:linear-gradient(135deg,#74b9ff,#636e72,#0984e3)}
+
+    @media(max-width:768px){
+      .container{padding:1rem}
+      .header h1{font-size:2rem}
+      .weather-main{grid-template-columns:1fr;gap:2rem;text-align:center}
+      .weather-details{grid-template-columns:1fr}
+      .sun-times{gap:1.5rem}
+    }

@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+    <title>Weather App</title>
+
+    <!-- Minimal, crisp weather icons (kept from the last version) -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/weather-icons/2.0.9/css/weather-icons.min.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/weather-icons/2.0.9/css/weather-icons-wind.min.css"
+    />
+
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="container">
+      <!-- Header -->
+      <div class="header">
+        <h1>Weather Now</h1>
+        <div class="datetime" id="datetime"></div>
+        <div class="time" id="time"></div>
+      </div>
+
+      <!-- Search -->
+      <div class="search-container">
+        <input
+          id="searchInput"
+          class="search-input"
+          placeholder="Search city (e.g., Tehran)"
+        />
+        <button id="searchBtn" class="search-btn" aria-label="Search">
+          <!-- Minimal inline SVG (magnifier) -->
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"></circle>
+            <line x1="16.65" y1="16.65" x2="21" y2="21"></line>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Loading -->
+      <div id="loading" class="loading hidden">
+        <div class="spinner"></div>
+        <p>Loading weather data…</p>
+      </div>
+
+      <!-- Current Weather -->
+      <div id="weatherContent" class="hidden">
+        <div class="weather-card">
+          <div class="location-header">
+            <span>📍</span>
+            <span id="location" class="location-text">—</span>
+          </div>
+
+          <div class="weather-main">
+            <div class="weather-primary">
+              <!-- Weather Icons class will be swapped dynamically -->
+              <i
+                id="weatherIcon"
+                class="weather-icon wi wi-day-sunny"
+                aria-hidden="true"
+              ></i>
+              <div>
+                <div id="temperature" class="temperature">—°</div>
+                <div id="condition" class="condition">—</div>
+                <div id="feelsLike" class="feels-like">Feels like —°</div>
+              </div>
+            </div>
+
+            <div class="weather-details">
+              <div class="detail-card">
+                <div
+                  class="detail-icon wi wi-strong-wind"
+                  aria-hidden="true"
+                ></div>
+                <div class="detail-label">Wind</div>
+                <div id="windSpeed" class="detail-value">— m/s</div>
+              </div>
+              <div class="detail-card">
+                <div
+                  class="detail-icon wi wi-humidity"
+                  aria-hidden="true"
+                ></div>
+                <div class="detail-label">Humidity</div>
+                <div id="humidity" class="detail-value">—%</div>
+              </div>
+              <div class="detail-card">
+                <div class="detail-icon wi wi-day-fog" aria-hidden="true"></div>
+                <div class="detail-label">Visibility</div>
+                <div id="visibility" class="detail-value">— km</div>
+              </div>
+              <div class="detail-card">
+                <div
+                  class="detail-icon wi wi-barometer"
+                  aria-hidden="true"
+                ></div>
+                <div class="detail-label">Pressure</div>
+                <div id="pressure" class="detail-value">— hPa</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="sun-times">
+            <div class="sun-time">
+              <i class="wi wi-sunrise"></i><span>Sunrise</span
+              ><span id="sunrise">--:--</span>
+            </div>
+            <div class="sun-time">
+              <i class="wi wi-sunset"></i><span>Sunset</span
+              ><span id="sunset">--:--</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
